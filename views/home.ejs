@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+  </head>
+  <body>
+    <h1>URL Shortneter Home Page</h1>
+    <% if (typeof shortUrl !== 'undefined') { %>
+    <div>
+      <h2>Your Shortened URL:</h2>
+      <a href="<%= shortUrl %>"><%= shortUrl %></a>
+    </div>
+    <% } %>
+
+    <div>
+      <form action="/url" method="POST">
+        <label for="">
+          Enter tour Original URL:
+          <input type="text" name="url" placeholder="https://example.com" />
+          <button type="submit">Generate</button>
+        </label>
+      </form>
+    </div>
+    <div>
+      <% if(locals.urls) {%>
+      <table>
+        <thead>
+          <th>S. No</th>
+          <th>ShortId</th>
+          <th>Redirect</th>
+          <th>Clicks</th>
+        </thead>
+        <tbody>
+          <% urls.forEach((url,index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= url.shortId %></td>
+            <td><%= url.redirectUrl %></td>
+            <td><%= url.visitHistory.length %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+  </body>
+</html>
